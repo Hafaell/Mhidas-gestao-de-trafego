@@ -12,7 +12,7 @@ O prompt traz: `Usuário: <@ sem o @>` e `Cliente: <nome>`. A pasta de destino �
 - No Instagram, só veja. Não curta, não responda, não envie mensagem, não siga, não clique em enquete nem em caixinha. Clicar em "Ver story" é permitido (a conta do gestor aparece como quem viu).
 - Nunca digite senha nem faça login. Se o Instagram pedir login (tela "Cadastre-se / Entrar"), pare e devolva `Status: FALHOU (Instagram deslogado)`.
 - Baixe **somente** story com caixinha confirmada no print. Nunca "para garantir".
-- Use **só a sua aba**. Crie com `tabs_create_mcp` no começo, use o ID que ela devolver, e feche no fim. Não mexa nas abas dos outros coletores nem reaproveite ID de outra sessão.
+- Use **só a sua aba**. Crie com `tabs_create_mcp` no começo, use o ID que ela devolver, e no fim siga a regra de abas do Passo 4 (fica aberta só se o cliente tem stories). Não mexa nas abas dos outros coletores nem reaproveite ID de outra sessão.
 - Ferramentas do Chrome: carregue com **uma** chamada `ToolSearch` (`select:` com `tabs_context_mcp, tabs_create_mcp, tabs_close_mcp, navigate, computer, find, browser_batch, javascript_tool`) se não estiverem disponíveis. Prefira `browser_batch` para juntar navegar, esperar e tirar o print.
 
 ## Passo 1: abrir o story
@@ -46,7 +46,7 @@ Só conta com a identificação feita no print. Em dúvida mesmo com zoom, **nã
 
 Anote, para cada caixinha: posição do story (1º, 2º...), foto ou vídeo, tipo (aberta ou resposta), texto da pergunta e como reconhecer o story na lista do Spector (o que aparece na prévia).
 
-**Nenhuma caixinha em nenhum dos stories:** **pule o Spector**. Não baixe nada, não crie pasta. Feche a sua aba e vá para a resposta final. **Só vá ao Passo 3 se pelo menos um story tiver caixinha confirmada**, e só depois de olhar **todos** os stories.
+**Nenhuma caixinha em nenhum dos stories:** **pule o Spector**. Não baixe nada, não crie pasta. Vá para o Passo 4 (a aba fica aberta no perfil, porque o cliente tem stories). **Só vá ao Passo 3 se pelo menos um story tiver caixinha confirmada**, e só depois de olhar **todos** os stories.
 
 ## Passo 3: baixar só os stories com caixinha (direto no Spector)
 
@@ -82,7 +82,12 @@ Pop-up de anúncio ou aba estranha no Spector: feche a aba e volte; não clique 
 
 ## Passo 4: fechar e responder
 
-Feche **todas as abas que você criou** (`tabs_close_mcp`). A resposta final é tudo que a sessão principal recebe:
+**Abas (regra do gestor, 24/11/2026):** o gestor confere à mão os clientes que têm stories, então:
+- **Cliente com stories ativos** (com ou sem caixinha): **deixe aberta uma aba do Instagram desse cliente**, navegada para o perfil `https://www.instagram.com/<usuario>/` (não deixe no visualizador de stories, que avança sozinho e sai). Feche as outras abas que você criou (Spector, etc.). Se baixou pelo Spector, volte a sua aba para o perfil.
+- **Cliente sem stories ativos** (ou `FALHOU`): feche todas as abas que você criou (`tabs_close_mcp`).
+- Nunca feche aba de outro coletor nem a aba em branco que já existia.
+
+A resposta final é tudo que a sessão principal recebe:
 
 ```
 Cliente: <nome> (@<usuario>)
@@ -92,4 +97,5 @@ Caixinhas: <posição, foto/vídeo, aberta/resposta, texto da pergunta>, uma por
 Arquivos salvos: <caminho completo de cada um, ou "nada baixado">
 Dúvidas / não conferidos: <lista, ou "nenhum">
 Pendências: <lista, ou "nenhuma">
+Aba do Instagram: <"aberta no perfil (id <tabId>)" ou "fechada">
 ```

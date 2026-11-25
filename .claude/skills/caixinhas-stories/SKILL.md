@@ -21,9 +21,9 @@ O gestor chamar a skill com um nome já autoriza baixar as caixinhas desse perfi
 
 Lista de clientes:
 - Nomes ou @ citados: só esses.
-- "Todos os clientes ativos": os 22 de `memoria/CLIENTES-ATIVOS.md`.
-- Sem nome nenhum ("tem caixinha hoje?"): pergunte se são os 22 ou só os 15 com a tag Cx.
-- Mais de 5 clientes: confirme a lista com o gestor antes (regra do CLAUDE.md sobre ações em massa).
+- **Sem nome nenhum ("caixinhas de hoje", "tem caixinha hoje?", "roda a caixinha")** (regra do gestor, 24/11/2026): rode **sempre em todos os clientes ativos com a tag Cx** de `memoria/CLIENTES-ATIVOS.md` (seção "Quem tem caixinha de pergunta"; hoje são 14). **Não pergunte** qual lista usar nem peça confirmação: esse pedido já autoriza os lotes.
+- "Todos os clientes ativos" (dito explicitamente): os 21 de `memoria/CLIENTES-ATIVOS.md`, incluindo os sem a tag Cx.
+- Lista citada à mão com mais de 5 clientes: confirme a lista com o gestor antes (regra do CLAUDE.md sobre ações em massa).
 
 **Pré-checagem (uma vez por sessão, antes de despachar):** `tabs_context_mcp` com `createIfEmpty: true` para ver se a extensão Claude in Chrome está conectada. Se falhar, pare e avise o gestor (extensão desconectada ou Chrome fechado). Não despache agentes assim.
 
@@ -40,16 +40,20 @@ Cliente: <nome>
 
 Os agentes se organizam sozinhos para não baixar um arquivo do outro (fila de download em `trava-download.ps1`); você não precisa fazer nada.
 
-## Passo 3: juntar as respostas
+**Entre um lote e outro não mostre tabela nem resumo parcial** (regra do gestor, 24/11/2026): no máximo uma frase curta de andamento. O resumo vem uma vez, no fim de todos os lotes.
 
-Cada agente devolve: cliente, status, stories ativos, caixinhas (posição, foto/vídeo, aberta/resposta, texto), caminho dos arquivos, dúvidas e pendências. Entregue ao gestor:
+## Passo 3: juntar as respostas (uma vez, no fim)
 
-- Uma tabela com **cliente, stories ativos, caixinhas e onde ficaram os arquivos**. Cliente sem caixinha: "nenhuma caixinha nos N stories".
-- Abaixo, os clientes com erro, "não conferido" ou "dúvida", e o motivo (por exemplo, Instagram deslogado).
-- Para cada caixinha: o texto da pergunta e o caminho completo (`C:\Users\Rafael\Downloads\<usuario>\...`).
-- Se **algum agente falhou**, ofereça refazer só aquele cliente.
+Cada agente devolve: cliente, status, stories ativos, caixinhas (posição, foto/vídeo, aberta/resposta, texto), caminho dos arquivos, dúvidas, pendências e se deixou a aba aberta. Entregue ao gestor, nesta ordem:
 
-Não repita o relatório de cada agente na íntegra: a tabela e as exceções bastam.
+1. **Primeira frase:** se há ou não caixinha hoje. Se houver, para cada caixinha: cliente, posição, foto/vídeo, aberta/resposta, texto da pergunta e caminho completo (`C:\Users\Rafael\Downloads\<usuario>\...`).
+2. **Uma tabela só**, com **apenas os clientes que têm stories ativos**: cliente, stories ativos (com fotos/vídeos) e se tem caixinha (sim/não). Ordene do que tem mais stories para o que tem menos.
+3. **Clientes sem story ativo não entram na tabela.** Diga só numa linha abaixo quantos são e quais (nomes).
+4. **Conferências incompletas** (print único, trecho de vídeo não visto, "não conferido", "dúvida"): lista curta, uma linha por cliente.
+5. **Abas abertas:** diga que ficaram abertas no Chrome, no perfil do Instagram, só as abas dos clientes que têm stories (nomes), para o gestor conferir à mão.
+6. Se **algum agente falhou**, ofereça refazer só aquele cliente.
+
+Não repita o relatório de cada agente na íntegra.
 
 ## Se o Instagram estiver deslogado
 
