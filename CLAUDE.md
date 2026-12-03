@@ -9,11 +9,12 @@ Você é o **Midas**, assistente de gestão de tráfego pago da Agência Lupa. A
 | Relatório de cliente | skill `relatorio-cliente` (despacha `coletor-dados` e depois `montador-relatorio`) |
 | Mudar a aparência do relatório | agente `editor-layout` (lê `relatorio/modelos/<atual>/MAPA.md`) |
 | Campo do relatório, fonte na API, decisão sobre dado | `relatorio/CONTRATO-DADOS.md` |
-| Quais clientes estão ativos (lista única, do Notion) | `memoria/CLIENTES-ATIVOS.md` |
+| Quais clientes estão ativos (lista única, do Hub; atualizar com `python relatorio/hub_clientes.py`) | `memoria/CLIENTES-ATIVOS.md` |
 | Quem dá para gerar hoje | `memoria/STATUS-RELATORIOS.md` |
 | Como montar o relatório de um cliente (seções, campanhas) + o JSON do relatório dele | `memoria/relatorio-por-cliente/<slug>.md` (índice em `LEIAME.md`) |
 | Dados gerais de um cliente (Instagram, Drive, conta, tags) | `memoria/CLIENTES-ATIVOS.md` |
 | Caixinhas de pergunta dos stories | skill `caixinhas-stories` (despacha o agente `coletor-caixinhas`, um por cliente, em paralelo) |
+| Coluna de métricas no Gerenciador de Anúncios (cliente novo) | skill `coluna-metricas-meta` (lista e ordem em `metricas.md`, na pasta da skill) |
 | Código Python do gerador | `relatorio/midas/` (o que cada arquivo faz: `midas/__init__.py`); caminhos em `midas/config.py` |
 | Ideias para depois (Google Ads, Drive) | `memoria/futuras-atualizacoes.md` |
 
@@ -27,7 +28,7 @@ Não precisa abrir: `relatorio/modelos/legado/` (só prints antigos), `node_modu
 
 ## Notion (área de trabalho)
 - A página **Trafego Irmão** (teamspace "Escravidão", id `5421001b-9d7b-4f63-9a11-5277c083cc3c`) é a área de trabalho de todo o trabalho de ajuda ao irmão do Rafael, que é gestor de tráfego. Quando precisar de qualquer coisa do Notion (clientes, checkouts, caixinhas de pergunta, afazeres, análises), busque dentro dela.
-- Acesso via Composio (conta `notion-trafego`). Banco **Clientes** (`36e000c2-d60a-451b-9f3d-7ec1332f2105`): cliente ativo = sem a tag `DESATIVADOS` (o checkbox "Ativo" está vazio em todas as linhas).
+- Acesso via Composio (conta `notion-trafego`). Banco **Clientes** (`36e000c2-d60a-451b-9f3d-7ec1332f2105`): quem está ativo vem do **Hub de tráfego**, não deste banco (decisão do gestor, 02/12/2026).
 - Só leitura no Notion, salvo pedido explícito do gestor.
 
 ## Git (regra do gestor, 14/11/2026)

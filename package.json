@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "playwright": "^1.65.1"
+  },
+  "scripts": {
+    "voice:prepare": "node scripts/voice-prepare.mjs"
   }
 }

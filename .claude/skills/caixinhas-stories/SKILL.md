@@ -21,8 +21,8 @@ O gestor chamar a skill com um nome já autoriza baixar as caixinhas desse perfi
 
 Lista de clientes:
 - Nomes ou @ citados: só esses.
-- **Sem nome nenhum ("caixinhas de hoje", "tem caixinha hoje?", "roda a caixinha")** (regra do gestor, 24/11/2026): rode **sempre em todos os clientes ativos com a tag Cx** de `memoria/CLIENTES-ATIVOS.md` (seção "Quem tem caixinha de pergunta"; hoje são 14). **Não pergunte** qual lista usar nem peça confirmação: esse pedido já autoriza os lotes.
-- "Todos os clientes ativos" (dito explicitamente): os 21 de `memoria/CLIENTES-ATIVOS.md`, incluindo os sem a tag Cx.
+- **Sem nome nenhum ("caixinhas de hoje", "tem caixinha hoje?", "roda a caixinha")** (regra do gestor, 24/11/2026): rode **sempre em todos os clientes ativos com a tag Cx** de `memoria/CLIENTES-ATIVOS.md` (seção "Quem tem caixinha de pergunta"; hoje são 13). **Não pergunte** qual lista usar nem peça confirmação: esse pedido já autoriza os lotes.
+- "Todos os clientes ativos" (dito explicitamente): os 22 de `memoria/CLIENTES-ATIVOS.md`, incluindo os sem a tag Cx.
 - Lista citada à mão com mais de 5 clientes: confirme a lista com o gestor antes (regra do CLAUDE.md sobre ações em massa).
 
 **Pré-checagem (uma vez por sessão, antes de despachar):** `tabs_context_mcp` com `createIfEmpty: true` para ver se a extensão Claude in Chrome está conectada. Se falhar, pare e avise o gestor (extensão desconectada ou Chrome fechado). Não despache agentes assim.

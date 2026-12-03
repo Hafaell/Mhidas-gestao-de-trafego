@@ -1,40 +1,43 @@
 # Clientes ativos (fonte única da lista)
 
-Lido do banco **Clientes** do Notion (`36e000c2-d60a-451b-9f3d-7ec1332f2105`) em **17/11/2026**. Regra: cliente ativo = linha **sem** a tag `DESATIVADOS` (o checkbox "Ativo" está vazio em todas). Das 71 linhas, **21 são ativas** e 50 estão desativadas (Patrícia Canelas saiu da clínica, marcada em 18/11/2026).
+Fonte: **Hub de tráfego** (tela Clínicas, https://trafego.lupamarketingmedico.com.br/#/clinicas), lido em **02/12/2026**: **22 ativos** (o Hub mostra 23). Antes vinha do Notion.
 
-**Qualquer tarefa que precise "dos clientes" (relatório, caixinhas dos stories, conferência, verba) parte desta lista.** Não consulte o Notion de novo a cada tarefa. Para atualizar (cliente novo ou desativado), refaça a leitura do Notion e corrija este arquivo e o `memoria/relatorio-por-cliente/LEIAME.md`.
+**Qualquer tarefa que precise "dos clientes" parte desta lista.** Para atualizar: `python relatorio/hub_clientes.py` (só leitura; login no `.env`, fora do git) e corrija este arquivo e o `memoria/relatorio-por-cliente/LEIAME.md`.
 
-**Divisão de papéis (17/11/2026, decisão do gestor):** os arquivos `.md` (este e `memoria/relatorio-por-cliente/`) são a fonte geral: Instagram, conta, links, tags e tudo o que vem do Notion. O bloco "JSON do relatório" dentro de cada `.md` de `memoria/relatorio-por-cliente/` é a configuração que o coletor lê para gerar o relatório (não há mais `clientes/<slug>.json`). Para achar o @ ou qualquer dado de um cliente, procure aqui, não no JSON.
+Arquivos `.md` (este e `memoria/relatorio-por-cliente/`) seguem como fonte geral: Instagram, links e tags. As tags, prioridades, Drive e Planilha Div vieram do Notion (17/11/2026); o Hub não tem. "sem cadastro" = cliente novo, ainda sem arquivo e sem tags.
 
-Detalhe de cada cliente (campanhas, seções, conta de anúncio): `memoria/relatorio-por-cliente/<arquivo>.md`. Status de geração: `memoria/STATUS-RELATORIOS.md`.
+**Conferir com o gestor:**
+- Dra. Rhaiana Gondim: Hub diz `@rhaianagondim`, Notion dizia `@drarhaianagondim` (mantido o do Notion).
+- Dr. Gustavo Langen, Dr. Raphael Kondo e Dra. Patrícia Cabrejos: sem Instagram no Hub (mantido o do Notion).
 
 ## Lista
 
-Tags do Notion: **Cx** = tag "Caixinhas de Pergunta" (o cliente posta caixinha nos stories), **Seg** = "Seguidores" (campanha de seguidores), **PD** = "Planilha Div", **Verba** = "Checar verba".
+Tags: **Cx** = "Caixinhas de Pergunta", **Seg** = "Seguidores" (campanha de seguidores), **PD** = "Planilha Div", **Verba** = "Checar verba".
 
-| # | Nome no Notion | Instagram | Arquivo em relatorio-por-cliente | Tags | Prior. |
+| # | Nome no Hub | Instagram | Arquivo em relatorio-por-cliente | Tags | Prior. |
 |---|---|---|---|---|---|
-| 1 | Dra. Cleanir Sandi (dracleanirsandi) | @dracleanirsandi | dra-cleanir-sandi.md | PD, Seg, Cx | – |
-| 2 | Dr. Gustavo Mesquita (drgustavomesquita) | @drgustavomesquita | dr-gustavo-mesquita.md | PD, Seg, Cx | – |
-| 3 | Renovare (renovareclinica) | @renovareclinica | renovare.md | PD, Seg, Cx | – |
-| 4 | Dr. Rodrigo Villalva (drrodrigovillalva) | @drrodrigovillalva | dr-rodrigo-villalva.md | PD, Seg, Cx | – |
-| 5 | Dra. Rhaiana Gondim (drarhaianagondim) | @drarhaianagondim | dra-rhaiana-gondim.md | PD, Seg, Cx | – |
-| 6 | Clínica Sotre (clinicasotre) | @clinicasotre | clinica-sotre.md | sem tags | – |
-| 7 | Carlos Alexandre | @carlosazevedo.mao | dr-carlos-alexandre.md | sem tags | – |
-| 8 | Instituto Reluz (reluz.maternoinfantil) | @reluz.maternoinfantil | instituto-reluz.md | PD, Seg, Cx | – |
-| 9 | Dr. Gustavo Samico (gustavosamico.oftalmo) | @gustavosamico.oftalmo | dr-gustavo-samico.md | PD, Seg, Cx | – |
-| 10 | Dr. Gustavo Langen | @drgustavolangen | dr-gustavo-langen.md | PD, Cx, Seg | – |
-| 11 | Paulo Cesar Rosenbaum | @drpaulocesar.rosenbaum | dr-paulo-rosenbaum.md | PD, Seg, Cx | – |
-| 12 | Dra. Patrícia Cabrejos | @drapatriciacabrejos | dra-patricia-cabrejos.md | PD, Cx | – |
-| 13 | Dr. Raphael Kondo | @drraphaelkondo | dr-raphael-kondo.md | PD, Cx, Seg | – |
-| 14 | CEIOF (@ceiof) | @ceiof | clinica-ceiof.md | sem tags | – |
-| 15 | Clínica Lis | @clinica.lis | clinica-lis.md | sem tags | – |
-| 16 | Instituto Domingues | @instituto.domingues | instituto-domingues.md | PD, Seg, Cx | 2 |
-| 17 | Defesa Plena (Denis) | @defesaplena | defesa-plena.md | Seg, Seguidores Campanha | 3 |
-| 18 | COG Centro Ortopédico Grajaú | @grajaucentroortopedico | cog-centro-ortopedico.md | Seg, Verba | 3 |
-| 19 | Sanos Life (Tratamento da Dor Crônica) | @sanoslife | sanos-life.md | Seg, Verba | 3 |
-| 20 | Dr. Bernardo Mercante | @drbernardomercante | dr-bernardo-mercante.md | Cx, Seg | 2 |
-| 21 | Rodrigo Domingues | @dr.rodrigodomingues | dr-rodrigo-domingues.md | PD, Seg, Cx | 5 |
+| 1 | CENTRO ORTOPÉDICO GRAJAÚ | @grajaucentroortopedico | cog-centro-ortopedico.md | Seg, Verba | 3 |
+| 2 | CLÍNICA CEIOF | @ceiof | clinica-ceiof.md | sem tags | – |
+| 3 | CLÍNICA RENOVARE UROLOGIA | @renovareclinica | renovare.md | PD, Seg, Cx | – |
+| 4 | CLÍNICA SANOS LIFE | @sanoslife | sanos-life.md | Seg, Verba | 3 |
+| 5 | CLÍNICA SOTRE | @clinicasotre | clinica-sotre.md | sem tags | – |
+| 6 | DOUGLAS MONTEIRO | – | – | sem cadastro | – |
+| 7 | DR. BERNARDO MERCANTE | @drbernardomercante | dr-bernardo-mercante.md | Cx, Seg | 2 |
+| 8 | DR. CARLOS ALEXANDRE | @carlosazevedo.mao | dr-carlos-alexandre.md | sem tags | – |
+| 9 | DR. GUSTAVO LANGEN | @drgustavolangen | dr-gustavo-langen.md | PD, Cx, Seg | – |
+| 10 | DR. GUSTAVO MESQUITA | @drgustavomesquita | dr-gustavo-mesquita.md | PD, Seg, Cx | – |
+| 11 | DR. GUSTAVO SAMICO | @gustavosamico.oftalmo | dr-gustavo-samico.md | PD, Seg, Cx | – |
+| 12 | DR. HENRIQUE MAFFEI | @dr_henriquemaffei | – | sem cadastro | – |
+| 13 | DR. PAULO ROSENBAUM | @drpaulocesar.rosenbaum | dr-paulo-rosenbaum.md | PD, Seg, Cx | – |
+| 14 | DR. RAPHAEL KONDO | @drraphaelkondo | dr-raphael-kondo.md | PD, Cx, Seg | – |
+| 15 | DR. RODRIGO DOMINGUES | @dr.rodrigodomingues | dr-rodrigo-domingues.md | PD, Seg, Cx | 5 |
+| 16 | DR. RODRIGO VILLALVA | @drrodrigovillalva | dr-rodrigo-villalva.md | PD, Seg, Cx | – |
+| 17 | DRA. ANA CAROLINA | @draanagineco | – | sem cadastro | – |
+| 18 | DRA. CLEANIR SANDI | @dracleanirsandi | dra-cleanir-sandi.md | PD, Seg, Cx | – |
+| 19 | DRA. PATRÍCIA CABREJOS | @drapatriciacabrejos | dra-patricia-cabrejos.md | PD, Cx | – |
+| 20 | DRA. RHAIANA GONDIM | @drarhaianagondim | dra-rhaiana-gondim.md | PD, Seg, Cx | – |
+| 21 | INSTITUTO RELUZ | @reluz.maternoinfantil | instituto-reluz.md | PD, Seg, Cx | – |
+| 22 | OCULAR CENTRO OFTALMOLÓGICO | – | – | sem cadastro | – |
 
 ## Conta de anúncio e links (do Notion)
 
@@ -56,26 +59,34 @@ Link do Gerenciador de Anúncios de qualquer conta: `https://adsmanager.facebook
 | Patrícia Cabrejos | 662414357579318 | [pasta](https://drive.google.com/drive/u/1/folders/1xeZ5OpqplJgNnIQan1uvnf4s_FjVWKsT) | [doc](https://docs.google.com/document/d/1-ipcbTEZG45QkJZP-HYUEj25hOU6DoK9zG-AzpAUELY/edit?tab=t.0) | – |
 | Raphael Kondo | 319841613840597 | [pasta](https://drive.google.com/drive/u/1/folders/1SQBS-U_D7lNwQHuGKgUXasNuXd6ttwgq) | [doc](https://docs.google.com/document/d/1w-IfuygAa9AEcxMK__BgE7QRDbz-F68YtV58D-0CdnE/edit?tab=t.0) | [link](https://app.notjustanalytics.com/analysis/drraphaelkondo) |
 | CEIOF | 1231637101726635 | – | – | – |
-| Clínica Lis | 542875426658220 | – | – | – |
-| Instituto Domingues | 880566547457944 | [pasta](https://drive.google.com/drive/u/1/folders/1beUz7d36udvdDaQPHxScfi-8Q71cA6an) | [doc](https://docs.google.com/document/d/1ju5IDpu-NmDXnkZNxGG8Evs5PkXhXLSbbsvPCXWBd4g/edit?tab=t.0) | [link](https://app.notjustanalytics.com/analysis/instituto.domingues) |
-| Defesa Plena | 392732128512252 | – | – | [link](https://app.notjustanalytics.com/analysis/defesaplena) |
 | COG | 430427302706806 | [pasta](https://drive.google.com/drive/u/1/folders/1OmCN7CSHYGs-pXGu6dgaOv_ZufgMoRqO) | – | [link](https://app.notjustanalytics.com/analysis/grajaucentroortopedico) |
 | Sanos Life | 377748377317593 | – | – | [link](https://app.notjustanalytics.com/analysis/sanoslife) |
 | Bernardo Mercante | 637111717776472 | [pasta](https://drive.google.com/drive/u/1/folders/1Fq8LsVgya3PG6WzOUBgTxSz7qDCS-tb0) | – | [link](https://app.notjustanalytics.com/analysis/drbernardomercante) |
 | Rodrigo Domingues | 4949141168532200 | [pasta](https://drive.google.com/drive/u/1/folders/1St6JKy8Bv0ChQpKg3J4rNoUK3inIu-7q) | [doc](https://docs.google.com/document/d/1EaWppiEdv5fRpFTlGhfPOVeK3m3w7tlTDM0FLCPsr-c/edit) | [link](https://app.notjustanalytics.com/analysis/dr.rodrigodomingues) |
+| Dr. Henrique Maffei | 1103615934413320 | – | – | – |
+| Dra. Ana Carolina | 1497791529196844 | – | – | – |
+| Ocular Centro Oftalmológico | 253746836172008 | – | – | – |
+
+Segunda conta Meta no Hub: Gustavo Langen (355693226314239), Instituto Reluz (834248182578817) e COG (2468228613414433). Contas Google Ads: rode o script.
 
 ## Quem tem caixinha de pergunta (tag Cx)
 
-Para a skill `caixinhas-stories` ("tem caixinha hoje?" sem dizer o cliente): são **14** perfis com a tag:
+Para a skill `caixinhas-stories` ("tem caixinha hoje?" sem dizer o cliente): são **13** perfis com a tag:
 
-Cleanir Sandi, Gustavo Mesquita, Renovare, Rodrigo Villalva, Rhaiana Gondim, Instituto Reluz, Gustavo Samico, Gustavo Langen, Paulo Rosenbaum, Patrícia Cabrejos, Raphael Kondo, Instituto Domingues, Bernardo Mercante, Rodrigo Domingues.
+CLÍNICA RENOVARE UROLOGIA, DR. BERNARDO MERCANTE, DR. GUSTAVO LANGEN, DR. GUSTAVO MESQUITA, DR. GUSTAVO SAMICO, DR. PAULO ROSENBAUM, DR. RAPHAEL KONDO, DR. RODRIGO DOMINGUES, DR. RODRIGO VILLALVA, DRA. CLEANIR SANDI, DRA. PATRÍCIA CABREJOS, DRA. RHAIANA GONDIM, INSTITUTO RELUZ.
 
-Os 7 sem a tag (Sotre, Carlos Alexandre, CEIOF, Clínica Lis, Defesa Plena, COG, Sanos Life) só entram se o gestor pedir.
+Os 9 sem a tag só entram se o gestor pedir.
 
-## Fora do Notion
+## Fora do Hub (não estão como ativos)
 
-- **Doc Circle** (`doc-circle.md`): atendido, mas não está no banco Clientes. Fica fora desta lista de ativos; o gestor decide quando incluir.
+Estavam ativos no Notion em 17/11/2026 e não aparecem na lista de ativos do Hub:
 
-## Desativados (não usar)
+| Nome | Instagram | Arquivo |
+|---|---|---|
+| Clínica Lis | @clinica.lis | clinica-lis.md |
+| Instituto Domingues | @instituto.domingues | instituto-domingues.md |
+| Defesa Plena (Denis) | @defesaplena | defesa-plena.md |
 
-50 linhas com a tag `DESATIVADOS` (Patrícia Canelas saiu da clínica e foi marcada no Notion em 18/11/2026), entre elas: Dra. Patrícia Canelas, Dra. Renata Domingues, Dra. Aline Vaz Borges, Clínica Revo, Clínica Woitas, Clínica BioLife, Dr. Guilherme Losso, Dr. Fabio Yanagui, Ricardo Tunes, JK Ortopedia, Ortopedia Noroeste. Não gerar relatório nem checar caixinha deles.
+**Dra. Patrícia Canelas** saiu (confirmado pelo gestor em 02/12/2026). Ainda aparece como ativa no Hub; não usar. O script `hub_clientes.py` já a ignora.
+
+**Doc Circle** (`doc-circle.md`): atendido, mas fora da lista; o gestor decide quando incluir.

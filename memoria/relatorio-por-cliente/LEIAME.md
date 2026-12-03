@@ -2,7 +2,7 @@
 
 Um arquivo por cliente com **só o que o relatório dele precisa**: tipos de campanha, seções, títulos, divisões, decisões do gestor e o bloco **"JSON do relatório"** (cadastro e configuração que o gerador lê; a skill `relatorio-cliente` grava esse bloco em `clientes/<slug>.json`). Não muda o jeito geral de montar (isso está em `memoria/relatorio-meta-ads.md` e no agente `coletor-dados`).
 
-Dados gerais do cliente (Instagram, Drive, Planilha Div, tags do Notion, quem está ativo): `memoria/CLIENTES-ATIVOS.md`. Números de referência e conferências com os PDFs antigos de out/2026 foram tirados em 17/11/2026 (continuam no histórico do git). Decisão nova do gestor sobre um cliente vai para o arquivo dele, com data.
+Dados gerais do cliente (Instagram, Drive, Planilha Div, tags do Notion, quem está ativo segundo o Hub): `memoria/CLIENTES-ATIVOS.md`. Números de referência e conferências com os PDFs antigos de out/2026 foram tirados em 17/11/2026 (continuam no histórico do git). Decisão nova do gestor sobre um cliente vai para o arquivo dele, com data.
 
 **Quem dá e quem não dá para gerar hoje: `memoria/STATUS-RELATORIOS.md`.**
 
