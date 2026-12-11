@@ -1,9 +1,16 @@
 ---
 name: caixinhas-stories
-description: Use quando o gestor pedir para ver, checar ou baixar as caixinhas de pergunta dos stories de um ou mais clientes ou de qualquer perfil do Instagram ("baixa as caixinhas do @fulano", "o Dr. X tem caixinha de pergunta hoje?", "puxa os stories da Clínica Y", "caixinhas do Gustavo Samico", "tem caixinha hoje?", "caixinhas de todos os clientes"). Recebe o nome do cliente ou o @ do Instagram; despacha um agente coletor-caixinhas por cliente, em paralelo.
+description: Use quando o gestor pedir para ver, checar ou baixar as caixinhas de pergunta dos stories de um ou mais clientes ou de qualquer perfil do Instagram ("baixa as caixinhas do @fulano", "o Dr. X tem caixinha de pergunta hoje?", "puxa os stories da Clínica Y", "caixinhas do Gustavo Samico", "tem caixinha hoje?", "caixinhas de todos os clientes"). Recebe o nome do cliente ou o @ do Instagram. No Claude Code (computador do gestor) despacha um agente coletor-caixinhas por cliente, em paralelo; no Claude na nuvem (Claude Duet / claude.ai) usa o conector Meta Ads.
 ---
 
 # Caixinhas de pergunta dos stories
+
+## Qual procedimento usar (regra do gestor, 11/12/2026)
+
+- **Claude Code no computador do gestor** (tem a extensão Claude in Chrome e o PowerShell): siga o procedimento abaixo, do Passo 1 ao Passo 3, como sempre. Ele já funciona; não mude.
+- **Claude na nuvem** (app Claude Duet ou claude.ai, sem o Chrome do gestor): pule para **"Procedimento na nuvem"**, no fim deste arquivo.
+
+## Procedimento do Claude Code
 
 Esta skill é a **despachante**. Ela descobre o @ de cada cliente, chama um agente **`coletor-caixinhas` por cliente, todos ao mesmo tempo**, e junta as respostas numa tabela. Quem olha o Instagram e baixa é o agente (`.claude/agents/coletor-caixinhas.md`): ele vê os stories no Chrome logado do gestor, identifica a caixinha por print e **só se houver caixinha** baixa o story pelo Spector para `Downloads\<usuario>\`.
 
@@ -58,6 +65,17 @@ Não repita o relatório de cada agente na íntegra.
 ## Se o Instagram estiver deslogado
 
 O agente para e devolve `FALHOU (Instagram deslogado)`. Avise o gestor para entrar no Instagram no Chrome (a skill nunca digita senha) e refaça só os clientes que falharam.
+
+## Procedimento na nuvem (Claude Duet / claude.ai)
+
+Testado em 11/12/2026 com @drraphaelkondo (8 stories, todos com caixinha). Não usa Chrome, login no Instagram, Spector nem os `.ps1`.
+
+1. **Clientes:** a mesma lista do Passo 1 (sem nome = os da tag Cx em `memoria/CLIENTES-ATIVOS.md`). A conta de anúncio de cada um está na tabela "Conta de anúncio e links" do mesmo arquivo.
+2. **Stories (só leitura):** no conector Meta Ads, `ads_get_ig_accounts(ad_account_id)` dá o `ig_account_id`; `ads_get_ig_media` com filtro `product_type` = `STORY` traz os stories das últimas 24 h, com `media_url`. Não precisa logar no Instagram e a conta do gestor não aparece em quem viu [Provável].
+3. **Ver antes de guardar:** baixe cada `media_url` com `curl` para uma pasta temporária (precisa de `*.cdninstagram.com` e `*.fbcdn.net` liberados no Network access do ambiente). Olhe a imagem; em vídeo, tire 3 ou 4 quadros com `ffmpeg` e olhe. A identificação segue a tabela "O que é caixinha de pergunta" de `.claude/agents/coletor-caixinhas.md`. Story sem caixinha é apagado na hora; em dúvida, não guarde e liste como "dúvida".
+4. **Pasta por doutor(a):** guarde só os com caixinha em `/mnt/project-files/caixinhas/<data>/<Nome do cliente>/` (ex.: `Dr Raphael Kondo`), como `NN_foto.jpg` ou `NN_video.mp4` (NN = ordem cronológica). Faça um `.zip` de cada pasta para o gestor baixar tudo de uma vez.
+5. **Entrega no chat:** o `.zip` de cada cliente e os arquivos como anexos (no máximo 6 por mensagem). Resumo no formato do Passo 3 (sem a parte de abas do Chrome).
+6. **Rotina:** roda todo dia por volta das 17h40 (horário de Brasília) no canal midas do Claude Duet.
 
 ## Arquivos desta skill
 
